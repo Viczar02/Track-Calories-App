@@ -5,7 +5,11 @@ class CalorieTracker{
         this._meals = [];
         this._workouts = [];
 
+        this._displayCaloriesLimit();
         this._displayCaloriesTotal();
+        this._displayCaloriesConsumed();
+        this._displayCaloriesBurned();
+        this._displayCaloriesRemaining();
     }
 
     addMeal(meal) {
@@ -26,9 +30,41 @@ class CalorieTracker{
         const totalCaloriesEl = document.getElementById('calories-total');
         totalCaloriesEl.innerHTML = this._totalCalories;
     }
+
+    _displayCaloriesLimit() {
+        const calorieLimitEl = document.getElementById('calories-limit');
+        calorieLimitEl.innerHTML = this._calorieLimit;
+    }
+
+    _displayCaloriesConsumed() {
+        const caloriesConsumedEl = document.getElementById('calories-consumed');
+
+        const consumed = this._meals.reduce((total, meal) => total + meal.calories, 0);
+
+        caloriesConsumedEl.innerHTML = consumed;
+    }   
+
+    _displayCaloriesBurned() {
+        const caloriesBurnedEl = document.getElementById('calories-burned');
+
+        const burned = this._workouts.reduce((total, workout) => total + workout.calories, 0);
+
+        caloriesBurnedEl.innerHTML = burned;
+    }  
+
+    _displayCaloriesRemaining() {
+        const caloriesRemainingEl = document.getElementById('calories-remaining');
+
+        const remaining = this._calorieLimit - this._totalCalories;
+
+        caloriesRemainingEl.innerHTML = remaining;
+    }  
     
     _render(){
         this._displayCaloriesTotal();
+        this._displayCaloriesConsumed();
+        this._displayCaloriesBurned();
+        this._displayCaloriesRemaining();
     }
 }
 
@@ -51,7 +87,9 @@ class Workout {
 const tracker = new CalorieTracker();
 
 const breakfast = new Meal('Breakfast', 400);
+const lunch = new Meal('Lunch', 350);
 tracker.addMeal(breakfast)
+tracker.addMeal(lunch)
 
 const run = new Workout('Run', 300);
 tracker.addWorkout(run);
